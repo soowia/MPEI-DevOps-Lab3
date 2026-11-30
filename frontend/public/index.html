@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Генератор событий · Лабораторная 03</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar"><a class="brand" href="/" aria-label="На главную"><span class="brand-icon">м.</span> московские события<span class="divider">/</span><span class="muted">лаборатория</span></a><a class="doc-link" href="/docs" target="_blank" rel="noopener">Документация API ↗</a></header>
+    <main>
+      <div class="eyebrow"><span></span> DEVOPS · ЛАБОРАТОРНАЯ 03 · ЗАДАЧА 15</div>
+      <div class="intro"><div><h1>Наполним город<br><span>событиями.</span></h1><p>Случайные артисты, площадки и события для твоей базы.<br class="desktop"> Задай параметры — и наблюдай за созданием.</p></div><div class="intro-mark" aria-hidden="true">✳</div></div>
+      <section class="database" aria-labelledby="database-title">
+        <div class="database-label"><span id="connection-dot" class="dot"></span><div><h2 id="database-title">База данных</h2><p id="connection" role="status">Проверяем подключение…</p></div></div>
+        <div class="db-count"><strong id="db-artists">—</strong><span>артистов</span></div><div class="db-count"><strong id="db-venues">—</strong><span>площадок</span></div><div class="db-count"><strong id="db-events">—</strong><span>событий</span></div><button type="button" id="refresh" class="text-button">↻ Обновить</button>
+      </section>
+      <div class="workspace">
+        <section class="card parameters" aria-labelledby="parameters-title">
+          <div class="card-heading"><h2 id="parameters-title">Параметры генерации</h2><span class="pill">01 — НАСТРОЙКА</span></div>
+          <form id="generator-form">
+            <fieldset id="fields">
+              <legend class="sr-only">Параметры новых записей</legend>
+              <div class="field-title">Количество новых записей</div>
+              <div class="quantity-grid">
+                <label><span><i aria-hidden="true">♫</i> Артисты</span><input name="artists" type="number" min="0" max="10000" step="1" value="10" required></label>
+                <label><span><i aria-hidden="true">⌂</i> Площадки</span><input name="venues" type="number" min="0" max="10000" step="1" value="5" required></label>
+                <label><span><i aria-hidden="true">✳</i> События</span><input name="events" type="number" min="0" max="10000" step="1" value="30" required></label>
+              </div>
+              <p class="hint">0 артистов или площадок — использовать существующие записи.</p>
+              <div class="form-divider"></div>
+              <div class="field-title">Даты событий <span class="small-note">МСК · обе даты включены</span></div>
+              <div class="two-columns"><label><span>С</span><input name="dateFrom" type="date" required></label><label><span>По</span><input name="dateTo" type="date" required></label></div>
+              <div class="field-title price-title">Стоимость билета</div>
+              <div class="two-columns"><label><span>От, ₽</span><input name="priceMin" type="number" min="0" max="2147483647" step="1" value="500" required></label><label><span>До, ₽</span><input name="priceMax" type="number" min="0" max="2147483647" step="1" value="5000" required></label></div>
+              <div class="presets"><span>Быстрый набор</span><button type="button" data-preset="small">Небольшой</button><button type="button" data-preset="medium">Средний</button><button type="button" data-preset="large">Большой</button></div>
+            </fieldset>
+            <div id="form-error" class="error" role="alert" hidden></div>
+            <button id="start" class="primary" type="submit"><span>Создать записи</span><span aria-hidden="true">↗</span></button>
+            <p class="under-button">Новые записи добавляются к существующим данным.</p>
+          </form>
+        </section>
+        <section class="card activity" aria-labelledby="activity-title">
+          <div class="card-heading"><h2 id="activity-title">Ход заполнения</h2><span class="pill" id="run-badge">ОЖИДАНИЕ</span></div>
+          <div class="progress-overview"><div><div class="muted small-note">ПОДТВЕРЖДЕНО API</div><div class="progress-numbers"><strong id="done">0</strong><span>/ <span id="planned">45</span> записей</span></div></div><span class="percent" id="percent">0%</span></div>
+          <progress id="progress" value="0" max="45" aria-label="Прогресс создания записей"></progress>
+          <p class="phase" id="phase" role="status" aria-live="polite">Всё готово к первому запуску</p>
+          <div class="run-counts"><div><strong id="created-artists">0</strong><span>артистов</span></div><div><strong id="created-venues">0</strong><span>площадок</span></div><div><strong id="created-events">0</strong><span>событий</span></div></div>
+          <button id="stop" type="button" class="stop" hidden>Остановить после текущего запроса</button>
+          <div id="run-error" class="error" role="alert" hidden></div>
+          <div class="journal-heading"><h3>Журнал создания</h3><span id="journal-count">последние 50 записей</span></div>
+          <div class="journal-empty" id="empty"><span aria-hidden="true">↳</span><h3>Здесь появятся новые записи</h3><p>Настрой параметры слева<br>и запусти генерацию.</p></div>
+          <ol id="journal" class="journal" aria-label="Последние созданные записи"></ol>
+        </section>
+      </div>
+      <div class="footnote"><span>↳ Артисты → площадки → события. Связи создаются автоматически.</span><span>Все данные синтетические.</span></div>
+    </main>
+    <footer><span>Московские события · Генератор данных</span><span>soowia / MPEI-DevOps-Lab3</span></footer>
+  </div>
+</body>
+</html>
